@@ -2,7 +2,7 @@
 +++ b/bsd/dev/sweet_touch.c
 @@ -598,12 +598,20 @@
  static char ts_product[12];
- static int ts_xraw = 1080, ts_yraw = 2340, ts_max_x, ts_max_y;
+ static int ts_xraw = 1080, ts_yraw = 2280, ts_max_x, ts_max_y;
  
 -/* RMI4 page 0 over the 1-byte addressing this panel uses: register, repeated
 - * start, data. touch_msg() already knows how to hold the bus for the read. */

@@ -75,7 +75,7 @@
 +static uint8_t f01_query, f01_cmd, f01_ctrl, f01_data;
 +static uint8_t f12_query, f12_ctrl, f12_data;
 +static char ts_product[12];
-+static int ts_xraw = 1080, ts_yraw = 2340, ts_max_x, ts_max_y;
++static int ts_xraw = 1080, ts_yraw = 2280, ts_max_x, ts_max_y;
 +
 +/* RMI4 page 0 over the 1-byte addressing this panel uses: register, repeated
 + * start, data. touch_msg() already knows how to hold the bus for the read. */
@@ -205,7 +205,7 @@
 +		int rx = o[1] | ((o[2] & 0x0fu) << 8);
 +		int ry = o[3] | ((o[4] & 0x0fu) << 8);
 +		int px = (int)((int64_t)rx * 1080 / ts_xraw);
-+		int py = (int)((int64_t)ry * 2340 / ts_yraw);
++		int py = (int)((int64_t)ry * 2280 / ts_yraw);
 +		if (px < 0) {
 +			px = 0;
 +		}
@@ -242,7 +242,7 @@
 +	(void)PE_parse_boot_argn("sweetts_yraw", &ts_yraw, sizeof(ts_yraw));
 +	if (ts_xraw <= 0 || ts_yraw <= 0) {
 +		ts_xraw = 1080;
-+		ts_yraw = 2340;
++		ts_yraw = 2280;
 +	}
 +	printf("SWEET TS: fajita RMI4, starting in %u s (raw %dx%d)\n", delay_s, ts_xraw, ts_yraw);
 +	touch_wait(delay_s * 1000u);
